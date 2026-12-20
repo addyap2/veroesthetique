@@ -271,6 +271,16 @@
     lecteur.addEventListener('close', () => { film.pause(); cartePromo.focus(); });
   }
 
+  /* turning header logo: still when motion is reduced, paused while the slim bar shows */
+  const tourne = document.querySelector('.logo-tourne');
+  if (tourne) {
+    if (reduit) { tourne.pause(); tourne.removeAttribute('autoplay'); }
+    else {
+      const majTourne = () => { if (entete?.classList.contains('est-defile')) tourne.pause(); else tourne.play().catch(() => {}); };
+      window.addEventListener('scroll', majTourne, { passive: true }); majTourne();
+    }
+  }
+
   /* photo viewer */
   const dialog = document.getElementById('visionneuse');
   if (dialog && typeof dialog.showModal === 'function') {

@@ -627,3 +627,18 @@ p { text-wrap: pretty; }
 /* pages without the header script (legal pages, 404): the header scrolls away with the page */
 .entete:not([data-entete]) { position: relative; }
 #contenu > .texte:first-child { margin-top: 28px; }
+
+/* turning 3D logo inside the medallion (Blender loop); the still logo takes over in the slim bar */
+.entete .logo-tourne {
+  position: absolute; z-index: 1; left: 0; top: calc(var(--entete) + var(--debord) - var(--medaillon));
+  width: var(--medaillon); height: var(--medaillon); border-radius: 50%; object-fit: cover; pointer-events: none;
+  transition: opacity .35s var(--ease), transform .45s var(--ease); transform-origin: 50% 30%;
+}
+.entete .logo::after { z-index: 2; }
+.entete:not(.est-defile) .logo-tourne ~ .logo-3d { opacity: 0; }
+.entete .logo-3d { transition: top .45s var(--ease), height .45s var(--ease), scale .3s var(--ease), opacity .35s var(--ease); }
+.entete.est-defile .logo-tourne { opacity: 0; transform: scale(.55); }
+@media (prefers-reduced-motion: reduce) {
+  .entete .logo-tourne { display: none; }
+  .entete .logo-tourne ~ .logo-3d { opacity: 1; }
+}
