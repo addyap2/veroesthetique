@@ -102,7 +102,7 @@ p { text-wrap: pretty; }
 .logo-beaute { display: flex; align-items: center; gap: .35em; font: 600 .5rem/1 var(--corps); letter-spacing: .34em; text-transform: uppercase; color: var(--sauge); padding-left: .34em; }
 .logo-beaute::before, .logo-beaute::after { content: ""; width: .7em; height: 1px; background: currentColor; opacity: .7; }
 .pied .logo-script { font-size: 2.2rem; }
-.logo-3d { display: block; width: auto; height: 58px; }
+.logo-3d { display: block; width: auto; height: 80px; margin: -5px 0; }
 .entete-retour { margin-left: auto; }
 .menu { display: flex; gap: 2rem; margin-left: auto; }
 .menu a { position: relative; text-decoration: none; font-size: .98rem; color: var(--texte); padding: .3rem 0; transition: color .2s; }
@@ -529,7 +529,7 @@ p { text-wrap: pretty; }
   .entete .entete-reserver, .entete .entete-retour { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; padding: 0 .9rem; font-size: .92rem; }
   .entete-reserver + .menu-bouton { margin-left: 0; }
   .menu-bouton, .entete .entete-reserver, .entete .entete-retour { flex: none; white-space: nowrap; }
-  .logo-3d { height: 50px; }
+  .logo-3d { height: 66px; margin: -6px 0; }
   .logo-script { font-size: 2.4rem; }
   .logo-serif { font-size: .92rem; }
   .panneau-soins { grid-template-columns: 1fr; }
@@ -558,7 +558,7 @@ p { text-wrap: pretty; }
 }
 
 @media (max-width: 360px) {
-  .logo-3d { height: 44px; }
+  .logo-3d { height: 60px; }
   .logo-script { font-size: 2.05rem; }
   .logo-serif { font-size: .8rem; }
   .logo-beaute { font-size: .44rem; }
