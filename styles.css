@@ -106,7 +106,6 @@ p { text-wrap: pretty; }
 .entete:not(.est-defile) { --entete: 128px; }
 .entete-inner { transition: height .35s var(--ease); }
 .logo-3d { display: block; width: auto; height: calc(var(--entete) - 12px); transition: height .35s var(--ease); }
-.entete .logo-3d { box-sizing: border-box; padding: 5px 8px; background: var(--vert); border-radius: 12px; }
 .entete-retour { margin-left: auto; }
 .menu { display: flex; gap: 2rem; margin-left: auto; }
 .menu a { position: relative; text-decoration: none; font-size: .98rem; color: var(--texte); padding: .3rem 0; transition: color .2s; }
@@ -576,4 +575,25 @@ p { text-wrap: pretty; }
   .js .famille.revele::before { transform: none; }
   [data-m="image"] img, [data-parallax] img, .tableau-lien img { transform: scale(var(--base, 1)); }
   .faq-liste p { opacity: 1; transform: none; }
+}
+
+/* ---------- dark-green header bar: the pale rose-gold 3D logo sits straight on the green ---------- */
+.entete { background: var(--vert); border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.entete.est-defile { border-bottom-color: rgb(255 255 255 / .08); box-shadow: 0 10px 30px -20px rgb(0 0 0 / .5); }
+.entete-tel { color: #fff; }
+.entete-tel:hover { color: var(--rose); }
+.entete-appel { border-color: rgb(255 255 255 / .32); color: #fff; }
+.entete-appel:hover { background: #fff; border-color: #fff; color: var(--vert); }
+.entete-reserver { background: var(--rose); border-color: var(--rose); color: var(--vert); }
+.entete-reserver:hover { background: #fff; border-color: #fff; color: var(--vert); }
+.entete .logo:focus-visible, .entete a:focus-visible, .menu-bouton:focus-visible { outline-color: var(--rose); }
+@media (min-width: 861px) {
+  .menu a { color: rgb(255 255 255 / .8); }
+  .menu a::after { background: var(--rose); }
+  .menu a:hover, .menu a[aria-current="true"] { color: #fff; }
+}
+@media (max-width: 860px) {
+  .menu-bouton { border-color: rgb(255 255 255 / .32); }
+  .menu-barres, .menu-barres::before, .menu-barres::after { background: #fff; }
+  .menu-bouton[aria-expanded="true"] .menu-barres { background: transparent; }
 }
