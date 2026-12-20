@@ -106,6 +106,7 @@ p { text-wrap: pretty; }
 .entete:not(.est-defile) { --entete: 128px; }
 .entete-inner { transition: height .35s var(--ease); }
 .logo-3d { display: block; width: auto; height: calc(var(--entete) - 12px); transition: height .35s var(--ease); }
+.entete .logo-3d { box-sizing: border-box; padding: 5px 8px; background: var(--vert); border-radius: 12px; }
 .entete-retour { margin-left: auto; }
 .menu { display: flex; gap: 2rem; margin-left: auto; }
 .menu a { position: relative; text-decoration: none; font-size: .98rem; color: var(--texte); padding: .3rem 0; transition: color .2s; }
