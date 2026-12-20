@@ -597,6 +597,14 @@ p { text-wrap: pretty; }
   .menu-bouton[aria-expanded="true"] .menu-barres { background: transparent; }
 }
 
+/* ---------- green footer: the pale rose-gold logo sits on the same green as the header ---------- */
+.pied { background: var(--vert); color: rgb(255 255 255 / .72); border-top: 1px solid rgb(255 255 255 / .1); }
+.pied a:not(.logo), .pied .pied-soins a, .pied .pied-credit a { color: var(--rose); }
+.pied a:not(.logo):hover { color: #fff; }
+.pied .pied-credit { color: rgb(255 255 255 / .55); }
+.pied .logo-3d { height: 112px; }
+.pied a:focus-visible { outline-color: var(--rose); }
+
 /* ---------- logo medallion: a round of the header's green drops below the bar and holds the logo ---------- */
 .entete-inner { position: relative; }
 .entete .logo { position: relative; flex: none; display: block; width: var(--medaillon); height: 100%; }
