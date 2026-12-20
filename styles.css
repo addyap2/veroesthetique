@@ -25,7 +25,9 @@
   --r: 4px;
   --largeur: 1200px;
   --marge: clamp(16px, 4.5vw, 48px);
-  --entete: 76px;
+  --entete: 88px;
+  --medaillon: 204px;
+  --debord: 92px;
   --ease: cubic-bezier(.22, .61, .36, 1);
 
   /* motion tokens — see docs/MOTION.md */
@@ -103,9 +105,8 @@ p { text-wrap: pretty; }
 .logo-beaute::before, .logo-beaute::after { content: ""; width: .7em; height: 1px; background: currentColor; opacity: .7; }
 .pied .logo-script { font-size: 2.2rem; }
 .pied .logo-3d { height: 96px; }
-.entete:not(.est-defile) { --entete: 128px; }
 .entete-inner { transition: height .35s var(--ease); }
-.logo-3d { display: block; width: auto; height: calc(var(--entete) - 12px); transition: height .35s var(--ease); }
+.logo-3d { display: block; width: auto; height: calc(var(--entete) - 10px); transition: height .35s var(--ease); }
 .entete-retour { margin-left: auto; }
 .menu { display: flex; gap: 2rem; margin-left: auto; }
 .menu a { position: relative; text-decoration: none; font-size: .98rem; color: var(--texte); padding: .3rem 0; transition: color .2s; }
@@ -468,8 +469,7 @@ p { text-wrap: pretty; }
   .reel-grille { grid-template-columns: 1fr; }
   .reel { width: min(100%, 340px); justify-self: center; }
   .reel-texte { order: -1; }
-  :root { --entete: 64px; }
-  .entete:not(.est-defile) { --entete: 104px; }
+  :root { --entete: 72px; --medaillon: 136px; --debord: 46px; }
   .menu {
     position: absolute; top: var(--entete); left: 0; right: 0; flex-direction: column; gap: 0; margin: 0;
     padding: .4rem var(--marge) 1.2rem; background: var(--fond); border-bottom: 1px solid var(--ligne);
@@ -532,7 +532,6 @@ p { text-wrap: pretty; }
   .entete .entete-reserver, .entete .entete-retour { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; padding: 0 .9rem; font-size: .92rem; }
   .entete-reserver + .menu-bouton { margin-left: 0; }
   .menu-bouton, .entete .entete-reserver, .entete .entete-retour { flex: none; white-space: nowrap; }
-  .entete:not(.est-defile) { --entete: 96px; }
   .logo-3d { height: calc(var(--entete) - 6px); }
   .logo-script { font-size: 2.4rem; }
   .logo-serif { font-size: .92rem; }
@@ -597,3 +596,34 @@ p { text-wrap: pretty; }
   .menu-barres, .menu-barres::before, .menu-barres::after { background: #fff; }
   .menu-bouton[aria-expanded="true"] .menu-barres { background: transparent; }
 }
+
+/* ---------- logo medallion: a round of the header's green drops below the bar and holds the logo ---------- */
+.entete-inner { position: relative; }
+.entete .logo { position: relative; flex: none; display: block; width: var(--medaillon); height: 100%; }
+.entete .logo::before, .entete .logo::after {
+  content: ""; position: absolute; left: 0; top: calc(var(--entete) + var(--debord) - var(--medaillon));
+  width: var(--medaillon); height: var(--medaillon); border-radius: 50%;
+  transition: opacity .35s var(--ease), transform .45s var(--ease); transform-origin: 50% 30%;
+}
+.entete .logo::before { background: radial-gradient(circle at 50% 40%, #2b4436 0%, var(--vert) 68%); box-shadow: 0 26px 44px -26px rgb(0 0 0 / .7); }
+.entete .logo::after { inset: auto; margin: 9px; width: calc(var(--medaillon) - 18px); height: calc(var(--medaillon) - 18px); border: 1px solid rgb(244 227 220 / .3); box-sizing: border-box; }
+.entete .logo-3d {
+  position: absolute; z-index: 1; left: 50%; translate: -50% 0;
+  top: calc(var(--entete) + var(--debord) - var(--medaillon) * .88); height: calc(var(--medaillon) * .8);
+  transition: top .45s var(--ease), height .45s var(--ease), scale .3s var(--ease);
+}
+.entete .logo:hover .logo-3d { scale: 1.03; }
+.entete.est-defile .logo::before, .entete.est-defile .logo::after { opacity: 0; transform: scale(.55); }
+.entete.est-defile .logo-3d { top: 5px; height: calc(var(--entete) - 10px); }
+/* leave room under the medallion */
+#contenu { padding-top: var(--debord); }
+.hero { margin-top: calc(-1 * var(--debord)); }
+@media (min-width: 861px) {
+  .hero-texte { padding-top: calc(clamp(32px, 5svh, 96px) + var(--debord)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entete .logo::before, .entete .logo::after, .entete .logo-3d { transition: none; }
+}
+/* pages without the header script (legal pages, 404): the header scrolls away with the page */
+.entete:not([data-entete]) { position: relative; }
+#contenu > .texte:first-child { margin-top: 28px; }
