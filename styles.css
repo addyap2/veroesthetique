@@ -597,6 +597,16 @@ p { text-wrap: pretty; }
   .menu-bouton[aria-expanded="true"] .menu-barres { background: transparent; }
 }
 
+/* desktop: the contact text stays clear of the medallion's column (same width kept on the right so it stays centred) */
+@media (min-width: 861px) {
+  .contact-inner {
+    --med-droite: calc(max(var(--marge), (100vw - var(--largeur) - 2 * var(--marge) - 200px) / 2 + var(--marge)) + var(--medaillon) + 28px);
+    padding-inline: max(0px, var(--med-droite) - (100vw - min(var(--largeur), 100vw - 2 * var(--marge))) / 2);
+  }
+  .contact h2, .contact-inner > p { text-wrap: balance; }
+  .contact-num { white-space: nowrap; font-size: min(clamp(2.6rem, 7vw, 4.8rem), (100vw - 2 * var(--med-droite)) / 6.9); }
+}
+
 /* ---------- green footer: the pale rose-gold logo sits on the same green as the header ---------- */
 .pied { background: #18281f; color: rgb(255 255 255 / .72); border-top: 1px solid rgb(244 227 220 / .14); }
 .pied a:not(.logo), .pied .pied-soins a, .pied .pied-credit a { color: var(--rose); }
