@@ -102,6 +102,7 @@ p { text-wrap: pretty; }
 .logo-beaute { display: flex; align-items: center; gap: .35em; font: 600 .5rem/1 var(--corps); letter-spacing: .34em; text-transform: uppercase; color: var(--sauge); padding-left: .34em; }
 .logo-beaute::before, .logo-beaute::after { content: ""; width: .7em; height: 1px; background: currentColor; opacity: .7; }
 .pied .logo-script { font-size: 2.2rem; }
+.pied .logo-3d { height: 96px; }
 .entete:not(.est-defile) { --entete: 128px; }
 .entete-inner { transition: height .35s var(--ease); }
 .logo-3d { display: block; width: auto; height: calc(var(--entete) - 12px); transition: height .35s var(--ease); }
