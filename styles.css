@@ -323,6 +323,8 @@ p { text-wrap: pretty; }
 /* ---------- contact: the one green close ---------- */
 .contact { padding: clamp(88px, 12vw, 150px) 0; background: var(--vert); color: rgb(255 255 255 / .82); text-align: center; }
 .contact-inner { display: grid; justify-items: center; gap: 1.1rem; }
+.contact-logo { width: min(300px, 72vw); aspect-ratio: 1; margin-bottom: 1.2rem; overflow: hidden; border-radius: 50%; background: #a8b284; box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 30px 70px -30px rgb(0 0 0 / .6); }
+.contact-logo video { width: 100%; height: 100%; object-fit: cover; scale: 1.08; }
 .contact .surtitre { color: #c9d6c7; margin-bottom: 0; }
 .contact h2 { color: #fff; font-size: clamp(2.3rem, 5vw, 3.9rem); }
 .contact h2 em { color: var(--rose); }
@@ -344,6 +346,8 @@ p { text-wrap: pretty; }
 @keyframes ouvrir { from { opacity: 0; transform: translateY(10px); } }
 .visionneuse[open]::backdrop { animation: fondu .35s var(--glisse); }
 @keyframes fondu { from { opacity: 0; } }
+.lecteur { width: min(440px, calc(100vw - 32px)); }
+.lecteur video { display: block; width: 100%; max-height: calc(100vh - 170px); aspect-ratio: 9 / 16; object-fit: contain; background: #000; border-radius: var(--r); }
 .visionneuse img { width: 100%; max-height: calc(100vh - 150px); object-fit: contain; }
 .visionneuse p { padding: .8rem .3rem .2rem; color: var(--doux); font-size: .95rem; }
 .visionneuse-fermer { display: block; margin: 0 0 10px auto; padding: .45rem .9rem; border: 1px solid var(--ligne-forte); border-radius: var(--r); background: transparent; font: inherit; font-weight: 600; color: var(--vert); cursor: pointer; }

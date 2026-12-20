@@ -241,6 +241,36 @@
     } else charger();
   }
 
+  /* animated logo (contact section): plays once when it comes into view, then rests on the finished logo */
+  const logoAnime = document.querySelector('[data-logo-anime]');
+  if (logoAnime && !reduit && 'IntersectionObserver' in window) {
+    logoAnime.removeAttribute('poster');
+    const io = new IntersectionObserver((entrees, obs) => {
+      entrees.forEach(en => {
+        if (!en.isIntersecting) return;
+        if (en.intersectionRatio < 0.6) { logoAnime.preload = 'auto'; return; }
+        logoAnime.play().catch(() => { logoAnime.poster = 'assets/images/logo-anime-fin.webp'; });
+        obs.disconnect();
+      });
+    }, { rootMargin: '300px 0px 0px 0px', threshold: [0, 0.6] });
+    io.observe(logoAnime);
+  }
+
+  /* promo film in a dialog; without JS the card simply opens the video file */
+  const lecteur = document.getElementById('lecteur-promo');
+  const cartePromo = document.querySelector('[data-promo]');
+  if (lecteur && cartePromo && typeof lecteur.showModal === 'function') {
+    const film = lecteur.querySelector('video');
+    cartePromo.addEventListener('click', e => {
+      e.preventDefault();
+      lecteur.showModal();
+      film.play().catch(() => {});
+    });
+    lecteur.querySelector('[data-fermer]').addEventListener('click', () => lecteur.close());
+    lecteur.addEventListener('click', e => { if (e.target === lecteur) lecteur.close(); });
+    lecteur.addEventListener('close', () => { film.pause(); cartePromo.focus(); });
+  }
+
   /* photo viewer */
   const dialog = document.getElementById('visionneuse');
   if (dialog && typeof dialog.showModal === 'function') {
