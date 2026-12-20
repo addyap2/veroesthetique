@@ -638,6 +638,14 @@ p { text-wrap: pretty; }
 .entete:not(.est-defile) .logo-tourne ~ .logo-3d { opacity: 0; }
 .entete .logo-3d { transition: top .45s var(--ease), height .45s var(--ease), scale .3s var(--ease), opacity .35s var(--ease); }
 .entete.est-defile .logo-tourne { opacity: 0; transform: scale(.55); }
+/* desktop: the medallion keeps its full size and keeps turning when the page scrolls */
+@media (min-width: 861px) {
+  .entete.est-defile .logo::before, .entete.est-defile .logo::after, .entete.est-defile .logo-tourne { opacity: 1; transform: none; }
+  .entete.est-defile .logo-3d { top: calc(var(--entete) + var(--debord) - var(--medaillon) * .88); height: calc(var(--medaillon) * .8); }
+}
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  .entete.est-defile .logo-tourne ~ .logo-3d { opacity: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   .entete .logo-tourne { display: none; }
   .entete .logo-tourne ~ .logo-3d { opacity: 1; }

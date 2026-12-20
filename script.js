@@ -276,8 +276,9 @@
   if (tourne) {
     if (reduit) { tourne.pause(); tourne.removeAttribute('autoplay'); }
     else {
-      const majTourne = () => { if (entete?.classList.contains('est-defile')) tourne.pause(); else tourne.play().catch(() => {}); };
-      window.addEventListener('scroll', majTourne, { passive: true }); majTourne();
+      const bureau = window.matchMedia('(min-width: 861px)');
+      const majTourne = () => { if (entete?.classList.contains('est-defile') && !bureau.matches) tourne.pause(); else tourne.play().catch(() => {}); };
+      window.addEventListener('scroll', majTourne, { passive: true }); bureau.addEventListener('change', majTourne); majTourne();
     }
   }
 
